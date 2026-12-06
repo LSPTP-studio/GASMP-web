@@ -2,7 +2,12 @@
   command = "mkdir -p dist && cp index.html app.js _headers dist/ && cp styles.css dist/"
   publish = "dist"
 
-# Same-origin proxy routes retain the existing Arena Worker and D1 database.
+[functions]
+  directory = "netlify/functions"
+
+# Arena UI is proxied through a Netlify Function so it can receive the new
+# unified visual theme while preserving the existing Cloudflare Worker + D1 backend.
+
 [[redirects]]
   from = "/api/*"
   to = "https://cf8e68b4.rank-gasmp.pages.dev/api/:splat"
@@ -12,18 +17,6 @@
 [[redirects]]
   from = "/overlay/*"
   to = "https://cf8e68b4.rank-gasmp.pages.dev/overlay/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/arena"
-  to = "https://cf8e68b4.rank-gasmp.pages.dev/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/arena/*"
-  to = "https://cf8e68b4.rank-gasmp.pages.dev/:splat"
   status = 200
   force = true
 
