@@ -1,27 +1,34 @@
 # GASMP Website — Agent Instructions
 
 ## Project identity
-- Main website: https://store-gasmp.pages.dev
+- Unified network site: the Netlify project `gasmp-network`
 - Repository: https://github.com/LSPTP-studio/GASMP-web
-- Platform target: Cloudflare Pages with Pages Functions and D1.
-- This repository is separate from the GASMP ranking platform repository `LSPTP-studio/rank`.
+- Hosting target: Netlify, built from the `main` branch.
+- Arena backend: existing Cloudflare Pages Worker at `https://cf8e68b4.rank-gasmp.pages.dev`.
+- Arena database: existing Cloudflare D1 database `rank-gasmp-db` through the Worker binding.
+- The separate source repository for Arena backend logic is `LSPTP-studio/rank`.
 
 ## Working rules
-1. Preserve the existing GASMP visual identity and multi-page navigation.
-2. Do not remove or rename existing routes, assets, model previews, or tutorial media without checking their references.
-3. Keep frontend behavior compatible with Cloudflare Pages and the current Pages Functions API.
-4. Keep D1 schema changes in ordered migration files.
-5. Never commit API keys, Discord sync secrets, passwords, session secrets, or other credentials. Use Cloudflare environment variables/secrets.
-6. Validate links, asset paths, API routes, and mobile layouts after changes.
-7. Do not claim a feature is live-tested unless it has actually been tested against the deployed site.
+1. Keep the unified network and Arena experience visually consistent with the dark, lime, and violet GASMP identity.
+2. Preserve working navigation, store catalogs, rank progression, model previews, guide content, player accounts, and Arena routes.
+3. Keep `/arena` and `/arena/*` routed through `netlify/functions/arena.mts`; that function themes the existing Worker HTML.
+4. Keep `/api/*` and `/overlay/*` routed to the existing Arena Worker unless a fully tested backend migration replaces them.
+5. Do not change, reset, or recreate the Arena D1 database as part of a visual refresh.
+6. Keep database schema changes versioned in ordered migrations in the repository responsible for that database.
+7. Never commit API keys, Discord sync secrets, passwords, session secrets, or other credentials. Use managed platform secrets.
+8. Validate links, asset paths, Netlify function routes, API proxy behavior, and mobile layouts after changes.
+9. Do not claim a feature is live-tested unless it has actually been tested against a published deployment.
 
-## Known project areas from the recovered source archive
-- Multi-page storefront and community site
-- Store, ranks, crates, cosmetics, guide, and staff pages
-- Cloudflare Pages Functions API
-- D1 migrations
-- Catalog and 3D/model preview assets
-- Rank font assets and tutorial videos
+## Known source areas
+- Unified network landing page and storefront navigation
+- Survival rank ladder, supporter ranks, crates, cosmetics, guide and Discord support links
+- Netlify function for the Arena UI and Netlify proxy routes for Arena API/overlays
+- Existing Cloudflare Arena Worker and D1 database, maintained separately in `LSPTP-studio/rank`
+- Recovered model/catalog source data and tutorial assets where present
 
-## Import status
-The original recovered source archive is not yet fully present in this repository. Do not assume that a listed project area has already been imported. Verify the repository tree before editing or deploying.
+## Deployment notes
+- Build command: `mkdir -p dist && cp index.html app.js _headers dist/ && cp styles.css dist/`
+- Publish directory: `dist`
+- Netlify project must be public for players; do not enable team-login/SSO protection for the production site.
+- Keep `.netlify/` in `.gitignore`.
+- The Netlify hostname may require players to sign in again because browser cookies are host-scoped. Their existing accounts and progression remain in Cloudflare D1.
